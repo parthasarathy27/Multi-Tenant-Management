@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feature Flag Evaluator - Client Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+  
+  <div class="app-container">
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="glass-card evaluator-card">
+      <div class="card-header">
+        <div class="portal-badge client-user">Client Portal</div>
+        <h1>Feature Flag Evaluator</h1>
+        <p class="subtitle">Verify whether specific features are active for your tenant</p>
+      </div>
+
+      <form id="evaluation-form">
+        <!-- Organization Selection -->
+        <div class="form-group">
+          <label for="org-select">Select Organization</label>
+          <select id="org-select" required>
+            <option value="" disabled selected>Loading organizations...</option>
+          </select>
+        </div>
+
+        <!-- Feature Key Input -->
+        <div class="form-group">
+          <label for="feature-key">Feature Key (Identifier)</label>
+          <input type="text" id="feature-key" required placeholder="e.g., enable_dark_mode" autocomplete="off">
+        </div>
+
+        <button type="submit" id="btn-submit" class="btn btn-primary">
+          <span>Query Status</span>
+          <svg class="icon-search" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+      </form>
+
+      <!-- Dynamic Evaluation Result Widget -->
+      <div id="result-widget" class="result-widget hidden">
+        <div class="result-header">
+          <div class="result-icon-container">
+            <svg id="result-icon-success" class="result-icon success-icon hidden" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg id="result-icon-failure" class="result-icon failure-icon hidden" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><line x1="15" y1="9" x2="9" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="9" x2="15" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg id="result-icon-warning" class="result-icon warning-icon hidden" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <h2 id="result-status-title">Status: Enabled</h2>
+            <p id="result-status-desc">Evaluation report for Acme Corp</p>
+          </div>
+        </div>
+        <div class="result-body">
+          <p id="result-message">The feature flag <strong>enable_dark_mode</strong> is active.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

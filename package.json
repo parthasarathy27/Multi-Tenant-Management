@@ -1,0 +1,12 @@
+{
+  "name": "multi-tenant-workspace",
+  "version": "1.0.0",
+  "description": "Multi-Tenant Feature Flag Management System Workspace",
+  "type": "module",
+  "scripts": {
+    "start": "node run-all.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organization Admin Portal - Feature Flag Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+  
+  <div class="app-container">
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- 1. AUTH SCREEN -->
+    <div id="auth-screen" class="glass-card auth-card">
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active">Sign In</button>
+        <button id="tab-signup" class="auth-tab">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="card-header">
+          <div class="portal-badge org-admin">Org Admin</div>
+          <h1>Welcome Back</h1>
+          <p class="subtitle">Access your organization dashboard</p>
+        </div>
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" required placeholder="Enter username" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••">
+        </div>
+        <button type="submit" id="btn-login" class="btn btn-primary">
+          <span>Sign In</span>
+          <svg class="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="hidden">
+        <div class="card-header">
+          <div class="portal-badge org-admin">Org Admin</div>
+          <h1>Create Account</h1>
+          <p class="subtitle">Register as a tenant administrator</p>
+        </div>
+        <div class="form-group">
+          <label for="signup-org">Select Organization</label>
+          <select id="signup-org" required>
+            <option value="" disabled selected>Loading organizations...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="signup-username">Username</label>
+          <input type="text" id="signup-username" required placeholder="Choose username" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" required placeholder="Min. 6 characters">
+        </div>
+        <button type="submit" id="btn-signup" class="btn btn-primary">
+          <span>Register Account</span>
+          <svg class="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- 2. DASHBOARD SCREEN -->
+    <div id="dashboard-screen" class="dashboard-layout hidden">
+      <!-- Sidebar / Header -->
+      <header class="dashboard-header">
+        <div class="logo-area">
+          <div class="logo-symbol org-admin">OA</div>
+          <div>
+            <h1 id="org-display-name">Organization Dashboard</h1>
+            <p>Feature Flag Management Control</p>
+          </div>
+        </div>
+        <div class="user-meta">
+          <span class="user-badge" id="admin-display-name">Admin</span>
+          <button id="btn-logout" class="btn btn-secondary btn-sm">Sign Out</button>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- Create Feature Flag Form -->
+        <section class="glass-card create-section">
+          <div class="card-header">
+            <h2>Add Feature Flag</h2>
+            <p class="subtitle">Provision a new flag scoped to this tenant</p>
+          </div>
+          <form id="create-flag-form">
+            <div class="form-group">
+              <label for="flag-key">Feature Key (Key identifier)</label>
+              <input type="text" id="flag-key" required placeholder="e.g., enable_dark_mode" autocomplete="off">
+              <span class="input-tip">Alphanumeric and underscores/hyphens only.</span>
+            </div>
+            <div class="form-group">
+              <label for="flag-desc">Description</label>
+              <input type="text" id="flag-desc" placeholder="e.g., Controls global dark theme roll-out" autocomplete="off">
+            </div>
+            <div class="form-group flex-between-aligned">
+              <label for="flag-enabled" class="switch-label">Initially Enabled</label>
+              <label class="toggle-switch">
+                <input type="checkbox" id="flag-enabled">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <button type="submit" id="btn-create-flag" class="btn btn-primary">
+              <svg class="icon-plus" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>Create Flag</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Feature Flags List -->
+        <section class="glass-card list-section">
+          <div class="card-header">
+            <div class="flex-between">
+              <div>
+                <h2>Feature Flags</h2>
+                <p class="subtitle">Manage flag states and configurations</p>
+              </div>
+              <span class="count-badge" id="flags-count">0 Flags</span>
+            </div>
+          </div>
+          <div class="table-container">
+            <table id="flags-table">
+              <thead>
+                <tr>
+                  <th>Feature Key</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                  <th>Last Modified</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="flags-list">
+                <!-- Dynamic rows -->
+                <tr>
+                  <td colspan="5" class="text-center text-muted">Loading feature flags...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

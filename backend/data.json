@@ -1,0 +1,95 @@
+{
+  "organizations": [
+    {
+      "id": "c48e619c-fef9-485e-98e8-fa32a119d8e7",
+      "name": "Acme Corporation",
+      "slug": "acme-corporation",
+      "createdAt": "2026-05-29T12:50:31.657Z"
+    },
+    {
+      "id": "d830cf9c-eb8d-4629-adb0-d086476b9100",
+      "name": "Madhesh company",
+      "slug": "madhesh-company",
+      "createdAt": "2026-05-29T13:01:32.774Z"
+    },
+    {
+      "id": "3bc90309-1b7d-4885-b3ba-ddc650e9830a",
+      "name": "Praveen Industry",
+      "slug": "praveen-industry",
+      "createdAt": "2026-05-29T16:38:35.029Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "1ec3f0e2-8e23-4c6b-ae75-9d1e50f3ce65",
+      "username": "acmeadmin",
+      "passwordHash": "$2a$10$rFrFW/iBd3ULyJGYJ5McFenUorGcFdl6SS8g9oKhRQukyPJ5uAdJi",
+      "organizationId": "c48e619c-fef9-485e-98e8-fa32a119d8e7",
+      "role": "org_admin",
+      "createdAt": "2026-05-29T12:52:18.450Z"
+    },
+    {
+      "id": "2c48a94a-300b-4f05-a4d4-b5d94e5c55b4",
+      "username": "madhesh",
+      "passwordHash": "$2a$10$jRH6gkj7O30.TIEZiFtoWOoDdwabS2NXKIES6aNJosAiqv6VF2pHi",
+      "organizationId": "d830cf9c-eb8d-4629-adb0-d086476b9100",
+      "role": "org_admin",
+      "createdAt": "2026-05-29T13:05:26.973Z"
+    },
+    {
+      "id": "7161ee79-2334-4394-b6f5-a4787351095c",
+      "username": "praveen",
+      "passwordHash": "$2a$10$Kwe36j0s8mpufbhE2Ct4zOkl0fI2SF72pkdQ9oWoJe0ose6vo85xG",
+      "organizationId": "3bc90309-1b7d-4885-b3ba-ddc650e9830a",
+      "role": "org_admin",
+      "createdAt": "2026-05-29T16:38:53.622Z"
+    }
+  ],
+  "featureFlags": [
+    {
+      "id": "a085ad7b-ce41-441d-a16c-fadf29aab2b5",
+      "organizationId": "c48e619c-fef9-485e-98e8-fa32a119d8e7",
+      "featureKey": "enable_beta_ui",
+      "description": "Beta UI controls",
+      "isEnabled": false,
+      "createdAt": "2026-05-29T12:53:30.659Z",
+      "updatedAt": "2026-05-29T12:58:26.000Z"
+    },
+    {
+      "id": "f1bc76aa-96c6-4e71-8b31-11b8b2776bef",
+      "organizationId": "c48e619c-fef9-485e-98e8-fa32a119d8e7",
+      "featureKey": "maintenance_mode",
+      "description": "Read-only mode",
+      "isEnabled": false,
+      "createdAt": "2026-05-29T12:54:27.632Z",
+      "updatedAt": "2026-05-29T12:54:27.632Z"
+    },
+    {
+      "id": "f83d265b-fd84-4f4a-bdc3-7e52497062ee",
+      "organizationId": "d830cf9c-eb8d-4629-adb0-d086476b9100",
+      "featureKey": "new_tender",
+      "description": "not_now",
+      "isEnabled": false,
+      "createdAt": "2026-05-29T13:05:51.537Z",
+      "updatedAt": "2026-05-29T13:06:36.446Z"
+    },
+    {
+      "id": "a8d2e45e-a42e-4ce6-8b69-fad072d5d9ef",
+      "organizationId": "d830cf9c-eb8d-4629-adb0-d086476b9100",
+      "featureKey": "dark_mode_on",
+      "description": "activate that",
+      "isEnabled": false,
+      "createdAt": "2026-05-29T16:28:33.840Z",
+      "updatedAt": "2026-05-29T16:29:07.428Z"
+    },
+    {
+      "id": "c0d6902c-1705-413b-a894-f1b9ecf65f1b",
+      "organizationId": "3bc90309-1b7d-4885-b3ba-ddc650e9830a",
+      "featureKey": "manage_the_event",
+      "description": "needed mongodb",
+      "isEnabled": true,
+      "createdAt": "2026-05-29T16:39:59.100Z",
+      "updatedAt": "2026-05-29T16:39:59.100Z"
+    }
+  ]
+}

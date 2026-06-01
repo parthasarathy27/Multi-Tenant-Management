@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin Portal - Feature Flag Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+  
+  <div class="app-container">
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- 1. LOGIN SCREEN -->
+    <div id="login-screen" class="glass-card login-card">
+      <div class="card-header">
+        <div class="portal-badge super-admin">Super Admin</div>
+        <h1>Portal Access</h1>
+        <p class="subtitle">Enter your static administrative credentials</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" required autocomplete="off" placeholder="e.g., superadmin">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required placeholder="••••••••">
+        </div>
+        <button type="submit" id="btn-login" class="btn btn-primary">
+          <span>Authenticate</span>
+          <svg class="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- 2. DASHBOARD SCREEN -->
+    <div id="dashboard-screen" class="dashboard-layout hidden">
+      <!-- Sidebar / Header -->
+      <header class="dashboard-header">
+        <div class="logo-area">
+          <div class="logo-symbol super-admin">SA</div>
+          <div>
+            <h1>Super Admin</h1>
+            <p>System Infrastructure Control</p>
+          </div>
+        </div>
+        <div class="user-meta">
+          <span class="user-badge" id="admin-display-name">superadmin</span>
+          <button id="btn-logout" class="btn btn-secondary btn-sm">Sign Out</button>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- Create Organization Form -->
+        <section class="glass-card create-section">
+          <div class="card-header">
+            <h2>Register Organization</h2>
+            <p class="subtitle">Provision a new tenant on the platform</p>
+          </div>
+          <form id="create-org-form">
+            <div class="form-group">
+              <label for="org-name">Organization Name</label>
+              <input type="text" id="org-name" required placeholder="e.g., Acme Corporation" autocomplete="off">
+            </div>
+            <button type="submit" id="btn-create-org" class="btn btn-primary">
+              <svg class="icon-plus" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>Create Tenant</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Organizations List -->
+        <section class="glass-card list-section">
+          <div class="card-header">
+            <div class="flex-between">
+              <div>
+                <h2>Active Organizations</h2>
+                <p class="subtitle">Overview of currently provisioned tenants</p>
+              </div>
+              <span class="count-badge" id="org-count">0 Tenants</span>
+            </div>
+          </div>
+          <div class="table-container">
+            <table id="orgs-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Tenant Identifier (Slug)</th>
+                  <th>Unique Organization ID</th>
+                  <th>Created At</th>
+                </tr>
+              </thead>
+              <tbody id="orgs-list">
+                <!-- Dynamic rows -->
+                <tr>
+                  <td colspan="4" class="text-center text-muted">Loading tenants...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
